@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>支付宝AI付 — AI时代的支付基础设施</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS Variables ===== */
+:root {
+  --color-primary: #1677FF;
+  --color-primary-dark: #0958D9;
+  --color-primary-light: #E6F0FF;
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F5F6FA;
+  --color-text: #1A1A2E;
+  --color-text-secondary: #5A5A72;
+  --color-text-muted: #8C8CA1;
+  --color-accent-cyan: #00D4FF;
+  --color-accent-green: #22C55E;
+  --color-border: #E8ECF1;
+  --color-card: #FFFFFF;
+  --color-card-shadow: rgba(22, 119, 255, 0.06);
+  --color-dark-bg: #0A0E27;
+  --color-dark-card: #131837;
+  --color-dark-border: #1E2348;
+  --color-white: #FFFFFF;
+  --nav-height: 72px;
+  --max-width: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(22,119,255,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(22,119,255,0.10), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 60px rgba(22,119,255,0.12), 0 8px 20px rgba(0,0,0,0.06);
+  --glow-blue: 0 0 40px rgba(22,119,255,0.15), 0 0 80px rgba(22,119,255,0.06);
+  --glow-cyan: 0 0 30px rgba(0,212,255,0.12);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+section { padding: 100px 24px; }
+.container { max-width: var(--max-width); margin: 0 auto; }
+
+/* ===== Typography ===== */
+.section-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--color-text-secondary);
+  max-width: 640px;
+  line-height: 1.7;
+}
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 16px rgba(22,119,255,0.3);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(22,119,255,0.4);
+}
+.btn-outline {
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-white);
+}
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+.btn-light {
+  background: var(--color-white);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+.btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  transition: all var(--transition-base);
+  background: transparent;
+}
+.navbar.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+.nav-logo svg { flex-shrink: 0; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-links a {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+.nav-links a:hover { color: var(--color-primary); background: var(--color-primary-light); }
+.nav-cta {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--color-primary);
+  color: var(--color-white) !important;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+.nav-cta:hover {
+  background: var(--color-primary-dark) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22,119,255,0.3);
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+.mobile-menu.active { opacity: 1; pointer-events: auto; }
+.mobile-menu a {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+.mobile-menu a:hover { color: var(--color-primary); background: var(--color-primary-light); }
+.mobile-menu .nav-cta { color: var(--color-white) !important; }
+
+/* ===== Hero Section ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+  background: linear-gradient(180deg, #F0F5FF 0%, #FFFFFF 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(22,119,255,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,212,255,0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(22,119,255,0.08);
+  border: 1px solid rgba(22,119,255,0.15);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+.hero-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-green);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+.hero-title {
+  font-size: clamp(36px, 5.5vw, 56px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin-bottom: 20px;
+}
+.hero-title .accent { color: var(--color-primary); }
+.hero-desc {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.hero-text {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+.hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, rgba(22,119,255,0.06), rgba(0,212,255,0.06));
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 32px;
+}
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.hero-visual-inner {
+  position: relative;
+  width: 420px;
+  height: 420px;
+}
+.hero-center-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--color-primary), #0958D9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glow-blue);
+  z-index: 2;
+}
+.hero-center-icon svg { width: 56px; height: 56px; }
+.hero-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  border: 2px dashed rgba(22,119,255,0.15);
+  border-radius: 50%;
+  animation: spin-slow 30s linear infinite;
+}
+.hero-ring-2 {
+  width: 380px;
+  height: 380px;
+  border: 1.5px solid rgba(0,212,255,0.08);
+  border-radius: 50%;
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+@keyframes spin-slow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.hero-tag {
+  position: absolute;
+  padding: 8px 18px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  transition: all var(--transition-base);
+  z-index: 3;
+}
+.hero-tag:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.hero-tag.t1 { top: 5%; right: 5%; }
+.hero-tag.t1::before { background: var(--color-accent-green); }
+.hero-tag.t2 { top: 5%; left: 5%; }
+.hero-tag.t2::before { background: var(--color-primary); }
+.hero-tag.t3 { top: 40%; right: -2%; }
+.hero-tag.t3::before { background: var(--color-accent-cyan); }
+.hero-tag.t4 { bottom: 30%; right: 2%; }
+.hero-tag.t4::before { background: #F59E0B; }
+.hero-tag.t5 { bottom: 5%; right: 20%; }
+.hero-tag.t5::before { background: var(--color-accent-green); }
+.hero-tag.t6 { bottom: 5%; left: 10%; }
+.hero-tag.t6::before { background: var(--color-primary); }
+
+/* ===== Section Header ===== */
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-header .section-title { margin-bottom: 16px; }
+.section-header .section-subtitle { margin: 0 auto; }
+
+/* ===== Value Cards ===== */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.value-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent-cyan));
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.value-card:hover::before { opacity: 1; }
+.value-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.value-card-icon svg { width: 26px; height: 26px; }
+.value-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.value-card p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ===== Product Cards ===== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.product-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  transition: all var(--transition-base);
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.product-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.product-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.product-card-icon svg { width: 24px; height: 24px; }
+.product-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.product-card .card-tagline {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.product-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.product-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.product-features li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ===== Dev & Merchant ===== */
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.split-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  transition: all var(--transition-base);
+}
+.split-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.split-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.split-card h3 svg { width: 28px; height: 28px; }
+.split-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.split-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+.split-features li svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+
+/* ===== Scenarios ===== */
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.scenario-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+.scenario-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.scenario-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.scenario-icon svg { width: 28px; height: 28px; }
+.scenario-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.scenario-card p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ===== Security Section ===== */
+.security-section {
+  background: var(--color-dark-bg);
+  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+}
+.security-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(22,119,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.security-section .section-label {
+  background: rgba(22,119,255,0.2);
+  color: var(--color-accent-cyan);
+}
+.security-section .section-title { color: var(--color-white); }
+.security-section .section-subtitle { color: #8890B5; }
+.security-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.security-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.security-layer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-left: 2px solid var(--color-dark-border);
+  position: relative;
+  transition: all var(--transition-base);
+  cursor: default;
+}
+.security-layer:hover {
+  border-left-color: var(--color-primary);
+  background: rgba(22,119,255,0.04);
+}
+.security-layer::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 28px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-dark-border);
+  border-radius: 50%;
+  transition: all var(--transition-base);
+}
+.security-layer:hover::before {
+  background: var(--color-primary);
+  box-shadow: 0 0 12px rgba(22,119,255,0.5);
+}
+.security-layer-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(22,119,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.security-layer h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-white);
+}
+.security-desc {
+  padding: 32px;
+  background: var(--color-dark-card);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+}
+.security-desc p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #A0A8C8;
+}
+
+/* ===== Stats Section ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.stat-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.stat-value {
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 900;
+  color: var(--color-primary);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* ===== CTA Section ===== */
+.cta-section {
+  background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-bg) 100%);
+  text-align: center;
+}
+.cta-section .section-title {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 16px;
+}
+.cta-section .section-subtitle {
+  margin: 0 auto 40px;
+}
+.cta-bottom-text {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: 32px 24px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ===== Scroll Animation ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .hero .container { gap: 40px; }
+  .hero-visual-inner { width: 340px; height: 340px; }
+  .hero-ring { width: 240px; height: 240px; }
+  .hero-ring-2 { width: 310px; height: 310px; }
+  .hero-center-icon { width: 90px; height: 90px; }
+  .hero-center-icon svg { width: 44px; height: 44px; }
+  .hero-tag { font-size: 12px; padding: 6px 14px; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 72px 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { min-height: auto; padding: 120px 0 80px; }
+  .hero .container { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+  .hero-text { margin: 0 auto 32px; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-tagline { justify-content: center; }
+  .btn-group { justify-content: center; }
+  .hero-visual { order: -1; }
+  .hero-visual-inner { width: 280px; height: 280px; }
+  .hero-ring { width: 200px; height: 200px; }
+  .hero-ring-2 { width: 260px; height: 260px; }
+  .hero-center-icon { width: 72px; height: 72px; }
+  .hero-center-icon svg { width: 36px; height: 36px; }
+
+  .values-grid,
+  .products-grid,
+  .split-grid { grid-template-columns: 1fr; }
+  .scenarios-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: 1fr; }
+  .security-content { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 480px) {
+  .scenarios-grid { grid-template-columns: 1fr; }
+  .hero-visual-inner { width: 240px; height: 240px; }
+  .hero-ring { width: 170px; height: 170px; }
+  .hero-ring-2 { width: 220px; height: 220px; }
+  .hero-center-icon { width: 64px; height: 64px; }
+  .hero-center-icon svg { width: 30px; height: 30px; }
+  .hero-tag { font-size: 11px; padding: 5px 10px; }
+  .value-card, .product-card, .split-card { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="8" fill="#1677FF"/>
+      <path d="M16 6L20.5 12.5L26 14L20.5 15.5L16 22L11.5 15.5L6 14L11.5 12.5L16 6Z" fill="white" opacity="0.9"/>
+      <circle cx="16" cy="14" r="4" fill="white"/>
+    </svg>
+    支付宝AI付
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">首页</a>
+    <a href="#products">产品能力</a>
+    <a href="#developers">开发者</a>
+    <a href="#merchants">商户</a>
+    <a href="#docs">文档</a>
+    <a href="#about">关于我们</a>
+    <a href="#cta" class="nav-cta">立即接入</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero">首页</a>
+  <a href="#products">产品能力</a>
+  <a href="#developers">开发者</a>
+  <a href="#merchants">商户</a>
+  <a href="#docs">文档</a>
+  <a href="#about">关于我们</a>
+  <a href="#cta" class="nav-cta">立即接入</a>
+</div>
+
+<!-- ===== 1. Hero Section ===== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="reveal">
+      <div class="hero-badge">
+        <span class="dot"></span> AI Agent Payment Infrastructure
+      </div>
+      <h1 class="hero-title">
+        支付宝<span class="accent">AI付</span>
+      </h1>
+      <p class="hero-desc">让AI智能体具备安全、可控、可结算的支付能力</p>
+      <p class="hero-text">面向AI Agent时代的支付基础设施，帮助智能体完成用户授权、支付、收款、订阅、Token充值与交易风控。</p>
+      <div class="hero-tagline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        AI时代的支付：懂你所需，支付随心
+      </div>
+      <div class="btn-group">
+        <a href="#cta" class="btn btn-primary">立即接入</a>
+        <a href="#products" class="btn btn-outline">查看产品能力</a>
+      </div>
+    </div>
+
+    <!-- Hero Visual -->
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="hero-visual-inner">
+        <div class="hero-ring hero-ring-2"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-center-icon">
+          <svg viewBox="0 0 56 56" fill="none">
+            <!-- Shield shape -->
+            <path d="M28 4L8 12V26C8 38.5 16.5 49.5 28 53C39.5 49.5 48 38.5 48 26V12L28 4Z" fill="white" fill-opacity="0.3" stroke="white" stroke-width="2"/>
+            <!-- AI sparkle inside -->
+            <circle cx="28" cy="26" r="10" fill="white" fill-opacity="0.9"/>
+            <path d="M28 18L30 24L36 26L30 28L28 34L26 28L20 26L26 24L28 18Z" fill="#1677FF"/>
+          </svg>
+        </div>
+        <span class="hero-tag t1">用户授权</span>
+        <span class="hero-tag t2">AI付</span>
+        <span class="hero-tag t3">AI收</span>
+        <span class="hero-tag t4">AI钱包</span>
+        <span class="hero-tag t5">Token Pay</span>
+        <span class="hero-tag t6">AgentPayGuard</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. Core Value Section ===== -->
+<section id="values">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">核心价值</span>
+      <h2 class="section-title">让AI从会推荐走向能成交</h2>
+      <p class="section-subtitle">AI不再只是推荐内容，更能安全地完成每一次交易闭环</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+            <circle cx="12" cy="16" r="1"/>
+          </svg>
+        </div>
+        <h3>用户可控</h3>
+        <p>每笔交易基于用户显式授权，金额、频次、商户均可事前配置，用户始终掌握支付主动权。</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3>交易可信</h3>
+        <p>支付链路完整可审计、可回溯，每笔AI发起的交易具备完整授权链，满足金融合规要求。</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <h3>开发者可变现</h3>
+        <p>通过 API / MCP / Skill / 订阅 / 打赏等多种模式，让AI应用和服务快速实现商业变现。</p>
+      </div>
+      <div class="value-card reveal reveal-delay-4">
+        <div class="value-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+            <path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <h3>商户可增长</h3>
+        <p>连接海量AI场景与交易基础设施，帮助商户触达AI Agent带来的新增流量与交易机会。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. Product Capabilities ===== -->
+<section id="products" style="background: var(--color-bg-alt);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">产品能力</span>
+      <h2 class="section-title">全栈AI原生支付产品矩阵</h2>
+      <p class="section-subtitle">从AI付款到AI收款，覆盖智能体支付全场景</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card-header">
+          <div class="product-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <h3>AI付</h3>
+            <p class="card-tagline">智能体能付款</p>
+          </div>
+        </div>
+        <ul class="product-features">
+          <li>智能体代用户发起支付，用户确认后完成交易</li>
+          <li>支持订阅续费、单笔支付、批量结算</li>
+          <li>毫秒级风控判定，拦截异常交易</li>
+        </ul>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card-header">
+          <div class="product-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <div>
+            <h3>AI收</h3>
+            <p class="card-tagline">付费资源具备收款能力</p>
+          </div>
+        </div>
+        <ul class="product-features">
+          <li>API / Skill / MCP 服务可配置定价与付费方式</li>
+          <li>支持按次、按时长、按Token等多种计费模式</li>
+          <li>自动分账、结算、开票，开发者零接入成本</li>
+        </ul>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card-header">
+          <div class="product-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M12 9v4"/>
+              <circle cx="12" cy="16" r="0.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>AI钱包</h3>
+            <p class="card-tagline">智能体支付能管能控</p>
+          </div>
+        </div>
+        <ul class="product-features">
+          <li>为智能体开设专属钱包账户，独立额度管理</li>
+          <li>支持日限额、单笔限额、场景限额多层管控</li>
+          <li>交易记录实时推送，异常行为主动告警</li>
+        </ul>
+      </div>
+      <div class="product-card reveal reveal-delay-4">
+        <div class="product-card-header">
+          <div class="product-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Token Pay</h3>
+            <p class="card-tagline">大模型时代的Token支付</p>
+          </div>
+        </div>
+        <ul class="product-features">
+          <li>大模型API调用Token实时计费与结算</li>
+          <li>支持预付费Token包、后付费按量结算</li>
+          <li>多模型供应商统一接入，用量可视化</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. Developer & Merchant ===== -->
+<section id="developers">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">接入方案</span>
+      <h2 class="section-title">帮助开发者和商户快速完成AI商业闭环</h2>
+      <p class="section-subtitle">无论是独立开发者还是企业商户，都能找到适合自己的接入方式</p>
+    </div>
+    <div class="split-grid">
+      <!-- Developer Column -->
+      <div class="split-card reveal reveal-delay-1">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          面向开发者
+        </h3>
+        <ul class="split-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>支付 MCP 服务</strong><br>标准 MCP 协议接入，智能体即插即用，一行代码集成支付能力</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>AI 订阅付费</strong><br>为AI应用配置订阅计划，支持月/季/年灵活定价</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>AI 打赏</strong><br>用户可为有价值的AI服务打赏，即时到账，激励优质内容</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>低代码接入</strong><br>可视化配置支付流程，无需深入理解支付底层即可快速上线</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Merchant Column -->
+      <div class="split-card reveal reveal-delay-2" id="merchants">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          面向商户
+        </h3>
+        <ul class="split-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>灵活订阅产品</strong><br>自定义订阅周期、定价阶梯、试用策略，匹配不同商业模式</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>营销工具包</strong><br>优惠券、满减、限时折扣，AI智能推荐最优营销策略</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>交易基础设施</strong><br>亿级并发支付处理，99.99%可用性，毫秒级响应</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>资金与风控</strong><br>实时交易风控、资金托管、合规审计，保障资金安全</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. Scenarios ===== -->
+<section style="background: var(--color-bg-alt);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">应用场景</span>
+      <h2 class="section-title">覆盖AI Agent时代的核心交易场景</h2>
+      <p class="section-subtitle">从购物到点单，从智能硬件到Token经济，AI付无处不在</p>
+    </div>
+    <div class="scenarios-grid">
+      <div class="scenario-card reveal reveal-delay-1">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+          </svg>
+        </div>
+        <h4>AI 购物</h4>
+        <p>用户通过AI智能体完成商品搜索、比价、下单和支付，全程对话式交互。</p>
+      </div>
+      <div class="scenario-card reveal reveal-delay-2">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+            <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+          </svg>
+        </div>
+        <h4>AI 点单</h4>
+        <p>AI智能体自动完成餐厅选择、菜品推荐和下单支付，解放用户操作。</p>
+      </div>
+      <div class="scenario-card reveal reveal-delay-3">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h4>智能硬件</h4>
+        <p>AI眼镜、AI耳机、智能座舱等设备内置支付能力，无需掏出手机即可完成交易。</p>
+      </div>
+      <div class="scenario-card reveal reveal-delay-4">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <h4>开发者变现</h4>
+        <p>AI Skill、MCP插件、API服务通过AI付实现按调用计费与自动收款。</p>
+      </div>
+      <div class="scenario-card reveal reveal-delay-5">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <h4>企业 AI SaaS</h4>
+        <p>AI SaaS产品接入AI付，实现企业客户自动化订阅、计费和对账。</p>
+      </div>
+      <div class="scenario-card reveal reveal-delay-6">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1677FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h4>Token 经济</h4>
+        <p>大模型Token的充值、消耗、结算全链路，支持多模型供应商统一管理。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Security Section ===== -->
+<section class="security-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">安全保障</span>
+      <h2 class="section-title">AgentPayGuard｜AI付智能安全系统</h2>
+      <p class="section-subtitle">五层纵深防御体系，确保每一笔AI交易安全可控</p>
+    </div>
+    <div class="security-content">
+      <div class="security-layers reveal">
+        <div class="security-layer reveal-delay-1">
+          <div class="security-layer-num">1</div>
+          <div>
+            <h4>身份安全</h4>
+            <p style="color:#8890B5;font-size:13px;margin-top:4px;">多因子认证、生物识别、设备指纹</p>
+          </div>
+        </div>
+        <div class="security-layer reveal-delay-2">
+          <div class="security-layer-num">2</div>
+          <div>
+            <h4>运行时安全</h4>
+            <p style="color:#8890B5;font-size:13px;margin-top:4px;">实时行为检测、异常模式识别、动态策略</p>
+          </div>
+        </div>
+        <div class="security-layer reveal-delay-3">
+          <div class="security-layer-num">3</div>
+          <div>
+            <h4>供应链安全</h4>
+            <p style="color:#8890B5;font-size:13px;margin-top:4px;">智能体身份核验、插件签名、依赖审计</p>
+          </div>
+        </div>
+        <div class="security-layer reveal-delay-4">
+          <div class="security-layer-num">4</div>
+          <div>
+            <h4>意图安全</h4>
+            <p style="color:#8890B5;font-size:13px;margin-top:4px;">支付意图解析、金额合理性校验、频次控制</p>
+          </div>
+        </div>
+        <div class="security-layer reveal-delay-5">
+          <div class="security-layer-num">5</div>
+          <div>
+            <h4>交易可审计</h4>
+            <p style="color:#8890B5;font-size:13px;margin-top:4px;">全链路日志、授权链追溯、合规报告</p>
+          </div>
+        </div>
+      </div>
+      <div class="security-desc reveal reveal-delay-2">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:20px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <p>AI可以帮你执行任务，但每一次支付都应安全、透明、可控。AgentPayGuard 以五层纵深防御覆盖从智能体身份到交易审计的完整链路，确保AI支付既便捷又安全。</p>
+        <div style="margin-top:24px;display:flex;gap:16px;">
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:#00D4FF;">99.99%</div>
+            <div style="font-size:12px;color:#8890B5;margin-top:4px;">系统可用性</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:#22C55E;">＜10ms</div>
+            <div style="font-size:12px;color:#8890B5;margin-top:4px;">风控判定</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:#1677FF;">0.001%</div>
+            <div style="font-size:12px;color:#8890B5;margin-top:4px;">资损率</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. Data/Stats Section ===== -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">规模验证</span>
+      <h2 class="section-title">面向大规模AI支付场景构建</h2>
+      <p class="section-subtitle">承载海量AI交易，服务千万级智能体</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-value">3亿<span style="font-size:0.5em;font-weight:600;">+</span></div>
+        <div class="stat-label">AI智能体支付笔数</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-value">95<span style="font-size:0.5em;font-weight:600;">%</span></div>
+        <div class="stat-label">支持通用智能体框架</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-value" style="font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; line-height: 1.4;">
+          AI助手 · 智能眼镜<br>AI耳机 · 智能座舱
+        </div>
+        <div class="stat-label">多终端覆盖</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. CTA Section ===== -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">开始接入</span>
+      <h2 class="section-title">让你的AI应用具备支付与商业化能力</h2>
+      <p class="section-subtitle">接入支付宝AI付，让智能体从「能做」到「能成交」。现在接入享首年优惠。</p>
+    </div>
+    <div class="btn-group reveal reveal-delay-1" style="justify-content:center;">
+      <a href="#" class="btn btn-primary">立即接入</a>
+      <a href="#" class="btn btn-outline">查看开发文档</a>
+      <a href="#" class="btn btn-outline">联系商务</a>
+    </div>
+    <div class="cta-bottom-text reveal reveal-delay-2">
+      支付宝AI付 — AI时代的支付基础设施。<br>
+      让每一笔AI交易安全、可信、高效。<br>
+      共建AI Agent商业生态，从支付开始。
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 支付宝AI付 · AI时代的支付基础设施 · 让AI从会推荐走向能成交</p>
+  </div>
+</footer>
+
+<!-- ===== JavaScript ===== -->
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu toggle
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+
+// Close mobile menu on link click
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+});
+
+// Scroll reveal animation
+const revealElements = document.querySelectorAll('.reveal');
+const observerOptions = {
+  root: null,
+  rootMargin: '0px 0px -60px 0px',
+  threshold: 0.1
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// Smooth scroll for all anchor links (fallback for browsers without CSS smooth scroll)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
